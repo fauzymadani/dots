@@ -263,7 +263,6 @@ return {
 				},
 			},
 		},
-		version = '^1.0.0',
 		config = function(_, opts)
 			require('barbar').setup(opts)
 

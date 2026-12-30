@@ -1,24 +1,47 @@
 set number
 set relativenumber
 syntax on
-set nowrap 
+set nowrap
 set termguicolors
 
 set tabstop=2
 set shiftwidth=2
 set expandtab
+set autoindent
+set smartindent
+
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+set showmatch
+
+" autocmd FileType cpp setlocal shiftwidth=4 tabstop=4 softtabstop=4
 
 call plug#begin()
 
-" List your plugins here
 Plug 'tpope/vim-sensible'
 Plug 'catppuccin/vim', { 'as': 'catppuccin' }
-Plug 'kisom/eink.vim',
+Plug 'kisom/eink.vim'
 Plug 'rose-pine/vim'
 Plug 'andreasvc/vim-256noir'
 Plug 'nanotech/jellybeans.vim'
 Plug 'TheNiteCoder/mountaineer.vim'
+Plug 'tpope/vim-fugitive'
+Plug 'tpope/vim-surround'
+Plug 'tpope/vim-commentary'
+Plug 'airblade/vim-gitgutter'
+Plug 'octol/vim-cpp-enhanced-highlight'
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
 
 call plug#end()
 
-colorscheme mountaineer
+colorscheme jellybeans
+
+vnoremap <leader>y :w !wl-copy<CR><CR>
+nnoremap <leader>p :r !wl-paste<CR>
+nnoremap <leader>r :w<CR>:!g++ -std=c++17 -Wall -Wextra % -o /tmp/a.out && /tmp/a.out<CR>
+nnoremap <leader>b :Git blame<CR>
+nnoremap <leader>ff :Files<CR>
+nnoremap <leader>fg :Rg<CR>
