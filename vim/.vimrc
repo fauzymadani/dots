@@ -16,6 +16,16 @@ set ignorecase
 set smartcase
 set showmatch
 
+set laststatus=2
+set statusline=
+set statusline+=\ %t
+set statusline+=\ %m
+set statusline+=%=
+set statusline+=\ %{&fileformat}
+set statusline+=\ %y
+set statusline+=\ %l:%c
+set statusline+=\ %p%%
+
 " autocmd FileType cpp setlocal shiftwidth=4 tabstop=4 softtabstop=4
 
 call plug#begin()
@@ -34,6 +44,8 @@ Plug 'airblade/vim-gitgutter'
 Plug 'octol/vim-cpp-enhanced-highlight'
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
+Plug 'justinmk/vim-sneak'
+Plug 'mg979/vim-visual-multi', {'branch': 'master'}
 
 call plug#end()
 
@@ -45,3 +57,16 @@ nnoremap <leader>r :w<CR>:!g++ -std=c++17 -Wall -Wextra % -o /tmp/a.out && /tmp/
 nnoremap <leader>b :Git blame<CR>
 nnoremap <leader>ff :Files<CR>
 nnoremap <leader>fg :Rg<CR>
+
+command! -nargs=+ Cppman silent! call system("tmux split-window -h cppman " . expand(<q-args>))
+autocmd FileType cpp nnoremap <silent><buffer> K <Esc>:Cppman <cword><CR>
+
+function! ToggleRelativeNumber()
+    if &relativenumber
+        set norelativenumber
+    else
+        set relativenumber
+    endif
+endfunction
+
+nnoremap <leader>rn :call ToggleRelativeNumber()<CR>
