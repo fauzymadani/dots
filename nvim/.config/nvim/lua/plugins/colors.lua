@@ -6,6 +6,17 @@ return {
 	{ 'shaunsingh/nord.nvim' },
 	{ 'miikanissi/modus-themes.nvim' },
 	{ 'bluz71/vim-moonfly-colors' },
+	{
+		'aktersnurra/no-clown-fiesta.nvim',
+		priority = 1000,
+		lazy = false,
+		config = function()
+			require('no-clown-fiesta').load({
+				theme = 'dark',
+				transparent = false,
+			})
+		end,
+	},
 	{ 'rose-pine/neovim', name = 'rose-pine', priority = 1000 },
 	{ 'catppuccin/nvim', name = 'catppuccin', priority = 1000 },
 	{

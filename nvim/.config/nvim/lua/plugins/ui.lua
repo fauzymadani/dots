@@ -196,7 +196,7 @@ return {
 			vim.keymap.set('n', '<C-t>', function()
 				harpoon:list():select(2)
 			end)
-			vim.keymap.set('n', '<C-n>', function()
+			vim.keymap.set('n', '<leader>3', function()
 				harpoon:list():select(3)
 			end)
 			vim.keymap.set('n', '<C-s>', function()
@@ -231,6 +231,7 @@ return {
 
 	{
 		'romgrk/barbar.nvim',
+		enabled = false,
 		dependencies = {
 			'lewis6991/gitsigns.nvim',
 			'nvim-tree/nvim-web-devicons',

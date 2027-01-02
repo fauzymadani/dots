@@ -73,9 +73,13 @@ return {
 		opts = {},
 	},
 	{
-		'echasnovski/mini.surround',
+		'kylechui/nvim-surround',
 		version = '*',
-		event = { 'BufReadPost', 'BufNewFile' },
+		event = 'VeryLazy',
 		opts = {},
+	},
+	{
+		'mg979/vim-visual-multi',
+		event = 'VeryLazy',
 	},
 }

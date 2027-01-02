@@ -1,1 +1,1 @@
-vim.cmd.colorscheme("moonfly")
+vim.cmd.colorscheme("no-clown-fiesta-dark")
